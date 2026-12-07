@@ -1,0 +1,56 @@
+[package]
+name = "rust-elearning-backend"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+axum = { version = "0.8.9", features = ["ws", "multipart", "macros"] }
+base64 = "0.23.1"
+bcrypt = "0.19.3"
+bytes = "1.12.2"
+calamine = "0.39.0"
+chrono = { version = "0.4.45", features = ["serde"] }
+futures = "0.3.34"
+jsonwebtoken = { version = "12.0.0", features = ["rust_crypto"] }
+mime_guess = "2.0.5"
+moka = { version = "0.12.16", features = ["sync"] }
+object_store = { version = "0.14.2", features = ["aws"] }
+redis = { version = "1.8.4", features = ["tokio-comp", "connection-manager"] }
+regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "chrono", "json", "migrate", "macros"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+tower = "0.5.3"
+tower-http = { version = "0.7.1", features = ["cors", "trace", "limit", "set-header"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+unicode-normalization = "0.1.26"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+rust_xlsxwriter = "0.105.0"
+tokio-tungstenite = "0.30.0"
+tower = { version = "0.5.3", features = ["util"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+
+# Production code must not panic on bad input: errors go through AppError. Tests may still
+# unwrap (see clippy.toml). Any exception needs #[allow(..., reason = "...")].
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+await_holding_lock = "deny"
+allow_attributes_without_reason = "deny"
+
+[lints.rust]
+unsafe_code = "forbid"

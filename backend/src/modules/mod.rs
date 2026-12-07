@@ -1,0 +1,11 @@
+pub mod academic;
+pub mod announcements;
+pub mod assignments;
+pub mod audit;
+pub mod auth;
+pub mod exams;
+pub mod files;
+pub mod grades;
+pub mod health;
+pub mod materials;
+pub mod users;
