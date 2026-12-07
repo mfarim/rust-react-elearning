@@ -1,0 +1,27 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Rust
+backend/target/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs & storage
+*.log
+storage/uploads/
+
+# Local artifacts
+screenshots/
+*.rdb
