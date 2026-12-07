@@ -58,8 +58,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileOpen
       )}
 
       <div className="flex items-center justify-between h-16 px-4 sm:px-6">
-        {/* Left: Mobile hamburger & Brand */}
-        <div className="flex items-center gap-3">
+        {/* Left: Mobile hamburger & Brand (shrinks first on narrow screens) */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={onToggleMobileMenu}
@@ -71,14 +71,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileOpen
 
           <div className="h-5 w-px bg-gray-200 md:hidden" />
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <img
               src="/logo.png"
               alt={t('common.logoAlt')}
-              className="w-9 h-9 rounded-xl object-cover shadow-xs border border-emerald-100"
+              className="w-9 h-9 shrink-0 rounded-xl object-cover shadow-xs border border-emerald-100"
             />
-            <div>
-              <h1 className="text-base sm:text-lg font-bold text-gray-900 tracking-tight leading-none">
+            <div className="min-w-0">
+              <h1 className="truncate text-base sm:text-lg font-bold text-gray-900 tracking-tight leading-tight">
                 {t('common.appName')}
               </h1>
               <p className="text-[11px] text-gray-500 mt-0.5 hidden sm:block">
@@ -89,10 +89,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileOpen
         </div>
 
         {/* Right: User Profile & Actions */}
-        <div className="flex items-center space-x-3 sm:space-x-4">
+        <div className="flex shrink-0 items-center space-x-1 sm:space-x-4 pl-2 sm:pl-3">
           <LanguageSwitcher />
 
-          <div className="flex items-center space-x-3 pr-2 sm:pr-4 border-r border-gray-200">
+          <div className="hidden sm:flex items-center space-x-3 pr-2 sm:pr-4 border-r border-gray-200">
             <div className="text-right hidden sm:block">
               <div className="text-sm font-semibold text-gray-800 leading-tight">
                 {user?.name}
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileOpen
             <Link
               to="/change-password"
               title={t('nav.changePassword')}
-              className="flex items-center space-x-1.5 text-sm text-gray-600 hover:text-emerald-700 transition px-2.5 sm:px-3 py-2 rounded-lg hover:bg-emerald-50"
+              className="flex items-center space-x-1.5 text-sm text-gray-600 hover:text-emerald-700 transition px-2 sm:px-3 py-2 rounded-lg hover:bg-emerald-50"
             >
               <KeyRound className="w-4 h-4" />
               <span className="font-medium hidden lg:inline">{t('nav.passwordShort')}</span>
@@ -116,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileOpen
           <button
             onClick={logout}
             title={t('nav.logoutTitle')}
-            className="flex items-center space-x-1.5 text-sm text-gray-600 hover:text-rose-600 transition px-2.5 sm:px-3 py-2 rounded-lg hover:bg-rose-50 cursor-pointer"
+            className="flex items-center space-x-1.5 text-sm text-gray-600 hover:text-rose-600 transition px-2 sm:px-3 py-2 rounded-lg hover:bg-rose-50 cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span className="font-medium hidden sm:inline">{t('nav.logout')}</span>

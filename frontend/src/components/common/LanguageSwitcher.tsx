@@ -17,7 +17,7 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className =
       aria-label={t('common.language')}
       className={`inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-0.5 text-xs shadow-xs ${className}`}
     >
-      <Languages className="w-3.5 h-3.5 text-gray-400 ml-1.5" aria-hidden="true" />
+      <Languages className="hidden sm:block w-3.5 h-3.5 text-gray-400 ml-1.5" aria-hidden="true" />
       {OPTIONS.map((option) => {
         const selected = option.lang === lang;
         return (
