@@ -18,14 +18,51 @@
 | **Penilaian** | Koreksi otomatis saat dikumpulkan, koreksi esai manual, rapor nilai per mapel untuk siswa |
 | **Keamanan** | Access token JWT stateless, refresh token di cookie httpOnly dengan **rotasi di Redis**, **password sementara acak per akun** (ditampilkan sekali, tanpa password bawaan bersama) dan wajib diganti saat login pertama, BCrypt, cek peran per endpoint, otorisasi per file unduhan, rate limit (memori atau Redis), **log audit** yang tidak bisa diubah (login, ganti password, impersonasi beserta setiap perubahan selama impersonasi, perubahan akun) dengan halaman admin |
 
+## 📸 Tangkapan Layar
+
+### 🔐 Halaman Login
+
+![Halaman Login](screenshots/login.png)
+
+### 👨‍💼 Panel Admin
+
+| Dashboard | Manajemen Guru |
+|:---:|:---:|
+| <img src="screenshots/admin-dashboard.png" alt="Dashboard"> | <img src="screenshots/admin-teachers.png" alt="Manajemen Guru"> |
+| **Manajemen Siswa** | **Manajemen Kelas** |
+| <img src="screenshots/admin-students.png" alt="Manajemen Siswa"> | <img src="screenshots/admin-classrooms.png" alt="Manajemen Kelas"> |
+| **Manajemen Mata Pelajaran** | **Pengumuman** |
+| <img src="screenshots/admin-subjects.png" alt="Manajemen Mata Pelajaran"> | <img src="screenshots/admin-announcements.png" alt="Pengumuman"> |
+
+### 👨‍🏫 Panel Guru
+
+| Dashboard | Materi Belajar |
+|:---:|:---:|
+| <img src="screenshots/teacher-dashboard.png" alt="Dashboard"> | <img src="screenshots/teacher-materials.png" alt="Materi Belajar"> |
+| **Tugas** | **Ujian CBT** |
+| <img src="screenshots/teacher-assignments.png" alt="Tugas"> | <img src="screenshots/teacher-exams.png" alt="Ujian CBT"> |
+| **Bank Soal** | **Monitor Ujian Langsung** |
+| <img src="screenshots/teacher-questions.png" alt="Bank Soal"> | <img src="screenshots/teacher-exam-monitor.png" alt="Monitor Ujian Langsung"> |
+
+### 👨‍🎓 Panel Siswa (Desain Mobile-First)
+
+| Dashboard | Materi Belajar | Tugas |
+|:---:|:---:|:---:|
+| <img src="screenshots/student-dashboard.png" alt="Dashboard"> | <img src="screenshots/student-materials.png" alt="Materi Belajar"> | <img src="screenshots/student-assignments.png" alt="Tugas"> |
+| **Ujian CBT** | **Nilai** |   |
+| <img src="screenshots/student-exams.png" alt="Ujian CBT"> | <img src="screenshots/student-grades.png" alt="Nilai"> |   |
+
+### 🛡️ Ruang Ujian & Keamanan
+
+| Ruang Ujian (timer di server) | Password Sementara (tampil sekali) | Log Audit |
+|:---:|:---:|:---:|
+| <img src="screenshots/student-exam-runner.png" alt="Ruang Ujian (timer di server)"> | <img src="screenshots/admin-temporary-password.png" alt="Password Sementara (tampil sekali)"> | <img src="screenshots/admin-audit-log.png" alt="Log Audit"> |
+
 ## 🏗️ Arsitektur
 
-```
-React 19 + Vite (nginx) ──/api, /ws──▶ Backend Rust E-Learning (Axum, Tokio)
-                                         ├── PostgreSQL 16 (SQLx, migrasi jalan saat start)
-                                         ├── Redis 7 (refresh token; opsional rate limit dan fan-out realtime)
-                                         └── Unggahan: disk lokal atau S3 / MinIO / Cloud Storage
-```
+![Arsitektur Rust E-Learning](docs/images/architecture-id.png)
+
+Aplikasi React berbicara dengan satu binary Axum lewat nginx (`/api`, `/ws`). PostgreSQL menyimpan semua data utama, Redis menyimpan refresh token serta (opsional) rate limit dan fan-out realtime, dan file unggahan disimpan di disk lokal atau storage yang kompatibel dengan S3.
 
 Struktur folder backend dijelaskan di [README.md](README.md#️-architecture).
 

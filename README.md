@@ -26,14 +26,51 @@
 | **Grading** | Automatic grading on submit, manual essay grading, grade report per subject for students |
 | **Security** | Stateless JWT access tokens, refresh tokens in an httpOnly cookie with **rotation in Redis**, **random temporary password per account** (shown once, no shared default) with a forced change at first sign-in, BCrypt, role checks per endpoint, per-file download authorization, rate limits (memory or Redis), an append-only **audit log** (sign-ins, password changes, impersonation and every write made while impersonating, account changes) with an admin page |
 
+## 📸 Screenshots
+
+### 🔐 Login Page
+
+![Login Page](screenshots/login.png)
+
+### 👨‍💼 Admin Panel
+
+| Dashboard | Teachers Management |
+|:---:|:---:|
+| <img src="screenshots/admin-dashboard.png" alt="Dashboard"> | <img src="screenshots/admin-teachers.png" alt="Teachers Management"> |
+| **Students Management** | **Classrooms Management** |
+| <img src="screenshots/admin-students.png" alt="Students Management"> | <img src="screenshots/admin-classrooms.png" alt="Classrooms Management"> |
+| **Subjects Management** | **Announcements** |
+| <img src="screenshots/admin-subjects.png" alt="Subjects Management"> | <img src="screenshots/admin-announcements.png" alt="Announcements"> |
+
+### 👨‍🏫 Teacher Panel
+
+| Dashboard | Learning Materials |
+|:---:|:---:|
+| <img src="screenshots/teacher-dashboard.png" alt="Dashboard"> | <img src="screenshots/teacher-materials.png" alt="Learning Materials"> |
+| **Assignments** | **CBT Exams** |
+| <img src="screenshots/teacher-assignments.png" alt="Assignments"> | <img src="screenshots/teacher-exams.png" alt="CBT Exams"> |
+| **Question Bank** | **Live Exam Monitor** |
+| <img src="screenshots/teacher-questions.png" alt="Question Bank"> | <img src="screenshots/teacher-exam-monitor.png" alt="Live Exam Monitor"> |
+
+### 👨‍🎓 Student Panel (Mobile-First Design)
+
+| Dashboard | Learning Materials | Assignments |
+|:---:|:---:|:---:|
+| <img src="screenshots/student-dashboard.png" alt="Dashboard"> | <img src="screenshots/student-materials.png" alt="Learning Materials"> | <img src="screenshots/student-assignments.png" alt="Assignments"> |
+| **CBT Exams** | **Grades** |   |
+| <img src="screenshots/student-exams.png" alt="CBT Exams"> | <img src="screenshots/student-grades.png" alt="Grades"> |   |
+
+### 🛡️ Exam Runner & Security
+
+| Exam Runner (server-side timer) | Temporary Passwords (shown once) | Audit Log |
+|:---:|:---:|:---:|
+| <img src="screenshots/student-exam-runner.png" alt="Exam Runner (server-side timer)"> | <img src="screenshots/admin-temporary-password.png" alt="Temporary Passwords (shown once)"> | <img src="screenshots/admin-audit-log.png" alt="Audit Log"> |
+
 ## 🏗️ Architecture
 
-```
-React 19 + Vite (nginx) ──/api, /ws──▶ Rust E-Learning backend (Axum, Tokio)
-                                         ├── PostgreSQL 16 (SQLx, migrations run on start)
-                                         ├── Redis 7 (refresh tokens; optional rate limits and realtime fan-out)
-                                         └── Uploads: local disk or S3 / MinIO / Cloud Storage
-```
+![Rust E-Learning architecture](docs/images/architecture.png)
+
+The React app talks to a single Axum binary through nginx (`/api`, `/ws`). PostgreSQL is the system of record, Redis holds refresh tokens and (optionally) rate limits and realtime fan-out, and uploads go to local disk or S3-compatible storage.
 
 ```
 backend/
@@ -43,7 +80,7 @@ backend/
 │   ├── main.rs, lib.rs    # startup, router, CORS, limits
 │   ├── config.rs          # environment variables
 │   ├── security/          # JWT, auth middleware, refresh-token store, cookies, rate limiting, client IP
-│   ├── modules/           # auth, users, academic, announcements, materials, assignments, files, exams, grades
+│   ├── modules/           # auth, users, academic, announcements, materials, assignments, files, exams, grades, audit
 │   │   └── exams/         # CRUD + question bank, runner, grader, seeded shuffle, outbox events
 │   ├── realtime/          # STOMP broker, SockJS + WebSocket endpoints, Redis fan-out
 │   ├── storage.rs         # local disk / S3 (object_store)

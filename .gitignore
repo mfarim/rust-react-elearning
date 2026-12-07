@@ -23,5 +23,4 @@ dist-ssr/
 storage/uploads/
 
 # Local artifacts
-screenshots/
 *.rdb
